@@ -32,8 +32,8 @@ def test_turnover_full_replacement():
 def test_summary_short_sample_and_markdown():
     r = pd.Series([0.02, -0.01, 0.03])
     s = m.summary(r, 52, benchmark=pd.Series([0.01, 0.0, 0.01]), n_trades=6)
-    assert np.isnan(s["연환산수익률"]) and np.isnan(s["칼마"])
-    assert s["벤치마크 초과 기간"] == 2
-    md = m.to_markdown({"전략": s})
-    assert md.splitlines()[0] == "| 지표 | 전략 |"
-    assert "| 거래 횟수 | 6 |" in md
+    assert np.isnan(s["Annualized return"]) and np.isnan(s["Calmar"])
+    assert s["Periods beating benchmark"] == 2
+    md = m.to_markdown({"Strategy": s})
+    assert md.splitlines()[0] == "| Metric | Strategy |"
+    assert "| Trades | 6 |" in md

@@ -7,7 +7,7 @@ import pytest
 from ga_strategy.ga import EXCEL_SOLUTION, evaluate, simulate
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "raw" / "ga_kospi200.csv"
-pytestmark = pytest.mark.skipif(not DATA.exists(), reason="data/raw/ga_kospi200.csv 없음 (scripts/extract_ga_excel.py 실행 필요)")
+pytestmark = pytest.mark.skipif(not DATA.exists(), reason="data/raw/ga_kospi200.csv not found (run scripts/extract_ga_excel.py)")
 
 
 @pytest.fixture(scope="module")

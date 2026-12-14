@@ -1,13 +1,13 @@
-| 지표 | 엑셀 해 · 원본 설정 · 전체(인샘플) | 엑셀 해 · 보정 설정 · 전체(인샘플) | 학습 최적해(seed 2) · 보정 설정 · 검증(아웃샘플) |
+| Metric | Excel solution, original setting, full period (in-sample) | Excel solution, corrected setting, full period (in-sample) | Best training solution (seed 2), corrected setting, validation (out-of-sample) |
 |---|---|---|---|
-| 기간 수 | 364 | 364 | 120 |
-| 누적수익률 | +31.63% | +28.98% | -4.61% |
-| 연환산수익률 | +20.96% | +19.26% | — |
-| 연환산변동성 | 10.21% | 10.34% | 16.04% |
-| 샤프 | 1.91 | 1.76 | -0.54 |
+| Periods | 364 | 364 | 120 |
+| Cumulative return | +31.63% | +28.98% | -4.61% |
+| Annualized return | +20.96% | +19.26% | - |
+| Annualized volatility | 10.21% | 10.34% | 16.04% |
+| Sharpe | 1.91 | 1.76 | -0.54 |
 | MDD | -4.77% | -6.84% | -15.66% |
-| 칼마 | 4.40 | 2.81 | — |
-| 승률 | 16.48% | 18.68% | 39.17% |
-| 거래 횟수 | 36 | 36 | 16 |
-| 수익률(엑셀 정의: 손익/필요현금) | +31.63% | +28.98% | -4.61% |
-| 평가 기간 | 2023-11-01 ~ 2025-04-30 | 2023-11-01 ~ 2025-04-30 | 2024-11-01 ~ 2025-04-30 |
+| Calmar | 4.40 | 2.81 | - |
+| Win rate | 16.48% | 18.68% | 39.17% |
+| Trades | 36 | 36 | 16 |
+| Return (Excel definition: P&L / required cash) | +31.63% | +28.98% | -4.61% |
+| Evaluation period | 2023-11-01 – 2025-04-30 | 2023-11-01 – 2025-04-30 | 2024-11-01 – 2025-04-30 |

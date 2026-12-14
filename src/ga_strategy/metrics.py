@@ -53,33 +53,33 @@ def summary(r: pd.Series, periods_per_year: int, *, benchmark: pd.Series | None 
             rf_annual: float = 0.0, min_periods_for_annualized: int = 52) -> dict:
     short = len(r) < min_periods_for_annualized
     out = {
-        "기간 수": len(r),
-        "누적수익률": cumulative_return(r),
-        "연환산수익률": float("nan") if short else annualized_return(r, periods_per_year),
-        "연환산변동성": annualized_vol(r, periods_per_year),
-        "샤프": sharpe(r, periods_per_year, rf_annual),
+        "Periods": len(r),
+        "Cumulative return": cumulative_return(r),
+        "Annualized return": float("nan") if short else annualized_return(r, periods_per_year),
+        "Annualized volatility": annualized_vol(r, periods_per_year),
+        "Sharpe": sharpe(r, periods_per_year, rf_annual),
         "MDD": max_drawdown(r),
-        "칼마": float("nan") if short else calmar(r, periods_per_year),
-        "승률": float((r > 0).mean()),
+        "Calmar": float("nan") if short else calmar(r, periods_per_year),
+        "Win rate": float((r > 0).mean()),
     }
     if benchmark is not None:
         b = benchmark.reset_index(drop=True)
-        out["벤치마크 누적"] = cumulative_return(b)
-        out["벤치마크 초과 기간"] = int((r.reset_index(drop=True) > b).sum())
+        out["Benchmark cumulative"] = cumulative_return(b)
+        out["Periods beating benchmark"] = int((r.reset_index(drop=True) > b).sum())
     if n_trades is not None:
-        out["거래 횟수"] = n_trades
+        out["Trades"] = n_trades
     if turnover_per_rebal is not None:
-        out["회전율(회당)"] = turnover_per_rebal
+        out["Turnover per rebalance"] = turnover_per_rebal
     return out
 
 
-_SIGNED_PCT = {"누적수익률", "누적수익률(비용 전)", "연환산수익률", "MDD", "벤치마크 누적", "수익률(엑셀 정의: 손익/필요현금)"}
-_PCT = _SIGNED_PCT | {"연환산변동성", "승률", "회전율(회당)"}
+_SIGNED_PCT = {"Cumulative return", "Cumulative return (gross)", "Annualized return", "MDD", "Benchmark cumulative", "Return (Excel definition: P&L / required cash)"}
+_PCT = _SIGNED_PCT | {"Annualized volatility", "Win rate", "Turnover per rebalance"}
 
 
 def _fmt(key: str, v) -> str:
     if v is None or (isinstance(v, float) and np.isnan(v)):
-        return "—"
+        return "-"
     if key in _PCT:
         return f"{v:+.2%}" if key in _SIGNED_PCT else f"{v:.2%}"
     if isinstance(v, float):
@@ -93,7 +93,7 @@ def to_markdown(cols: dict[str, dict]) -> str:
         for k in d:
             if k not in keys:
                 keys.append(k)
-    head = "| 지표 | " + " | ".join(cols) + " |"
+    head = "| Metric | " + " | ".join(cols) + " |"
     sep = "|---|" + "---|" * len(cols)
     rows = ["| " + k + " | " + " | ".join(_fmt(k, d.get(k)) for d in cols.values()) + " |" for k in keys]
     return "\n".join([head, sep, *rows])
